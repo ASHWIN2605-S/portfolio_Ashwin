@@ -8,7 +8,6 @@ import CurrentlyBuilding from './components/CurrentlyBuilding'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 
-
 export default function App() {
   const [darkMode, setDarkMode] = useState(true)
 
@@ -34,7 +33,7 @@ export default function App() {
       <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-ember-500/5 rounded-full blur-3xl pointer-events-none" />
 
       <Navbar darkMode={darkMode} toggleDark={toggleDark} />
-      <main>
+      <main className="pt-20 lg:pt-0">
         <Hero darkMode={darkMode} />
         <About darkMode={darkMode} />
         <Skills darkMode={darkMode} />

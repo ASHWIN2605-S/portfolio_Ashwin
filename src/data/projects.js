@@ -19,60 +19,24 @@ export const projects = [
     category: 'Web',
     tech: ['React', 'Tailwind CSS', 'Framer Motion', 'Vite'],
     github: 'https://github.com/ASHWIN2605-S/Personal-Portfolio-Website',
-    live: 'https://github.com/ASHWIN2605-S/Personal-Portfolio-Website',
+    live: 'https://personal-portfolio-website-jade-beta.vercel.app/',
     featured: false,
     color: 'from-emerald-500/20 to-teal-500/20',
 },
   {
     id: 3,
-    title: 'Student Result Management System',
+    title: 'finance-tracker',
     description:
-      'A Java-based desktop application for managing student academic records, computing CGPA, generating grade reports, and handling secure login for admins and students.',
+      'AI-powered personal finance tracker for smart expense management and savings insights. Built with React, Node.js, Express, and MongoDB, leveraging AI APIs for intelligent financial analysis and budgeting recommendations.q',
     category: 'Full Stack',
-    tech: ['Java', 'MySQL', 'JDBC', 'Swing UI', 'SQL*Plus'],
-    github: 'https://github.com/ASHWIN2605-S',
-    live: null,
+    tech: ['React', 'Node.js', 'express', 'MongoDB', 'AI API'],
+    github: 'https://github.com/ASHWIN2605-S/finance-tracker.git',
+    live: 'https://github.com/ASHWIN2605-S/finance-tracker.git',
     featured: false,
     color: 'from-amber-500/20 to-orange-500/20',
   },
   {
     id: 4,
-    title: 'Python Automation Scripts',
-    description:
-      'A collection of Python scripts for automating everyday tasks — file organizer, web scraper, data cleaner, and email notifier. Built during Python training at Dream Code.',
-    category: 'Web',
-    tech: ['Python', 'BeautifulSoup', 'Pandas', 'smtplib', 'os/shutil'],
-    github: 'https://github.com/ASHWIN2605-S',
-    live: null,
-    featured: false,
-    color: 'from-rose-500/20 to-pink-500/20',
-  },
-  {
-    id: 5,
-    title: 'React Task Manager',
-    description:
-      'A clean, responsive task management web app with CRUD operations, priority tagging, and local state management. Built to sharpen React fundamentals and component architecture.',
-    category: 'Web',
-    tech: ['React', 'JavaScript', 'CSS3', 'HTML5'],
-    github: 'https://github.com/ASHWIN2605-S',
-    live: null,
-    featured: false,
-    color: 'from-cyan-500/20 to-sky-500/20',
-  },
-  {
-    id: 6,
-    title: 'MySQL Database Projects',
-    description:
-      'A set of relational database schema designs — Library Management, Hospital Records, and E-commerce Inventory — demonstrating normalization, joins, stored procedures, and triggers.',
-    category: 'Full Stack',
-    tech: ['MySQL', 'SQL*Plus', 'DBMS', 'ER Diagrams'],
-    github: 'https://github.com/ASHWIN2605-S',
-    live: null,
-    featured: false,
-    color: 'from-purple-500/20 to-indigo-500/20',
-  },
- {
-    id: 7,
     title: 'AI Chat App',
     description:
       'An AI-powered chat application built and hosted on GitHub. Real-time conversational interface powered by AI for smart, responsive interactions.',
@@ -83,6 +47,18 @@ export const projects = [
     featured: true,
     color: 'from-violet-500/20 to-purple-500/20',
 },
+  {
+    id: 5,
+    title: 'panimalar-clone',
+    description:
+      ' A responsive clone of the Panimalar Engineering College website, built with React and Vite. Features a clean design, smooth navigation, and mobile-friendly layout.',
+    category: 'Web',
+    tech: ['HTML', 'CSS', 'JavaScript', 'React', 'Vite'],
+    github: 'https://github.com/ASHWIN2605-S/panimalar1-clone.git',
+    live: 'https://github.com/ASHWIN2605-S/panimalar1-clone.git',
+    featured: false,
+    color: 'from-rose-500/20 to-pink-500/20',
+  },
 ]
 
 export const filters = ['All', 'AI', 'Web', 'Full Stack']

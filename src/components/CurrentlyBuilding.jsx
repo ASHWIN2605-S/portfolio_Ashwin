@@ -1,36 +1,23 @@
-import { motion, useInView } from 'framer-motion'
-import { useRef } from 'react'
+import { motion } from 'framer-motion'
 import { FiGithub, FiZap, FiLock } from 'react-icons/fi'
+import { ContainerScroll } from './ui/container-scroll-animation'
 
 export default function CurrentlyBuilding({ darkMode }) {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
-
   return (
-    <section id="building" className="py-28 px-4 relative">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-12" ref={ref}>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={inView ? { opacity: 1 } : {}}
-            className={`font-mono text-xs mb-3 ${darkMode ? 'text-ember-500' : 'text-ember-600'}`}
-          >
-            04 — Currently Building
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.1 }}
-            className={`section-heading ${darkMode ? 'text-ink-100' : 'text-ink-900'}`}
-          >
-            Work in <span className="text-gradient">progress.</span>
-          </motion.h2>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.25, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+    <section id="building" className="py-2 px-4 relative">
+      <ContainerScroll
+        titleComponent={
+          <div className="mb-10 text-center">
+            <p className={`font-mono text-xs mb-3 ${darkMode ? 'text-ember-500' : 'text-ember-600'}`}>
+              04 — Currently Building
+            </p>
+            <h2 className={`section-heading ${darkMode ? 'text-ink-100' : 'text-ink-900'}`}>
+              Work in <span className="text-gradient">progress.</span>
+            </h2>
+          </div>
+        }
+      >
+        <div
           className={`relative overflow-hidden rounded-3xl border p-8 md:p-12 ${
             darkMode
               ? 'bg-gradient-to-br from-ink-900 to-ink-950 border-ink-800'
@@ -91,11 +78,8 @@ export default function CurrentlyBuilding({ darkMode }) {
                 { phase: 'React Frontend', detail: 'Chat UI with real-time updates', done: false },
                 { phase: 'Testing & Hardening', detail: 'Security audit & edge case testing', done: false },
               ].map((step, i) => (
-                <motion.div
+                <div
                   key={step.phase}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={inView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ delay: 0.4 + i * 0.08 }}
                   className={`flex items-center gap-4 p-3 rounded-xl transition-all ${
                     step.active
                       ? darkMode
@@ -144,12 +128,12 @@ export default function CurrentlyBuilding({ darkMode }) {
                       Now
                     </span>
                   )}
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
-        </motion.div>
-      </div>
+        </div>
+      </ContainerScroll>
     </section>
   )
 }

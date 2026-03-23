@@ -1,5 +1,6 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
+import { ContainerScroll } from './ui/container-scroll-animation'
 
 const skillCategories = [
   {
@@ -42,6 +43,17 @@ const skillCategories = [
       { name: 'Figma', level: 70 },
     ],
   },
+  {
+    name: 'Soft Skills',
+    icon: '✦',
+    skills: [
+      { name: 'Communication', level: 90 },
+      { name: 'Teamwork', level: 88 },
+      { name: 'Problem Solving', level: 95 },
+      { name: 'Time Management', level: 85 },
+      { name: 'Adaptability', level: 92 },
+    ],
+  },
 ]
 
 function SkillBar({ name, level, darkMode, delay }) {
@@ -68,17 +80,9 @@ function SkillBar({ name, level, darkMode, delay }) {
 
 function CategoryCard({ category, darkMode, cardDelay }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6, delay: cardDelay, ease: [0.22, 1, 0.36, 1] }}
-      className={`p-6 rounded-2xl border ${
-        darkMode
-          ? 'bg-ink-900/60 border-ink-800 hover:border-ink-700'
-          : 'bg-white/70 border-ink-200 hover:border-ink-300'
-      } transition-all duration-300`}
-    >
+    <div className={`p-6 rounded-2xl border ${
+        darkMode ? 'bg-ink-900/60 border-ink-800' : 'bg-white/70 border-ink-200'
+      } transition-all duration-300`}>
       <div className="flex items-center gap-3 mb-6">
         <span className="text-xl text-ember-500">{category.icon}</span>
         <h3 className={`font-display font-bold text-lg ${darkMode ? 'text-ink-100' : 'text-ink-900'}`}>
@@ -94,44 +98,31 @@ function CategoryCard({ category, darkMode, cardDelay }) {
           delay={cardDelay + i * 0.08}
         />
       ))}
-    </motion.div>
+    </div>
   )
 }
 
 export default function Skills({ darkMode }) {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-100px' })
-
   return (
-    <section id="skills" className="py-28 px-4 relative">
-      {/* Section divider accent */}
-      <div className={`absolute top-0 left-1/2 -translate-x-1/2 w-px h-16 ${darkMode ? 'bg-gradient-to-b from-transparent via-ink-700 to-transparent' : 'bg-gradient-to-b from-transparent via-ink-300 to-transparent'}`} />
-
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16" ref={ref}>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={inView ? { opacity: 1 } : {}}
-            className={`font-mono text-xs mb-3 ${darkMode ? 'text-ember-500' : 'text-ember-600'}`}
-          >
-            02 — Skills
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.1 }}
-            className={`section-heading ${darkMode ? 'text-ink-100' : 'text-ink-900'}`}
-          >
-            Tools of the <span className="text-gradient">trade.</span>
-          </motion.h2>
-        </div>
-
-        <div className="grid sm:grid-cols-2 gap-6">
+    <section id="skills" className="py-2 px-4 relative">
+      <ContainerScroll
+        titleComponent={
+          <div className="mb-10 text-center">
+            <p className={`font-mono text-xs mb-3 ${darkMode ? 'text-ember-500' : 'text-ember-600'}`}>
+              02 — Skills
+            </p>
+            <h2 className={`section-heading ${darkMode ? 'text-ink-100' : 'text-ink-900'}`}>
+              Tools of the <span className="text-gradient">trade.</span>
+            </h2>
+          </div>
+        }
+      >
+        <div className="grid sm:grid-cols-2 gap-6 p-8 md:p-12">
           {skillCategories.map((cat, i) => (
             <CategoryCard key={cat.name} category={cat} darkMode={darkMode} cardDelay={i * 0.1} />
           ))}
         </div>
-      </div>
+      </ContainerScroll>
     </section>
   )
 }
