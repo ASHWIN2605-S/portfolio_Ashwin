@@ -22,7 +22,7 @@ export default function Hero({ darkMode }) {
   return (
     <div className="relative w-full flex flex-col items-center">
       {/* Top Welcome area */}
-      <div className="relative min-h-[90vh] w-full flex flex-col items-center justify-center px-4">
+      <div className="relative min-h-[90vh] w-full flex flex-col items-center justify-center px-4 overflow-hidden">
         {/* Decorative orbs */}
         <div className="absolute top-1/4 -left-32 w-64 h-64 bg-ember-500/10 rounded-full blur-3xl animate-pulse-slow" />
         <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-amber-500/8 rounded-full blur-3xl animate-pulse-slow" style={{ animationDelay: '1.5s' }} />
@@ -32,11 +32,10 @@ export default function Hero({ darkMode }) {
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.1, duration: 0.5 }}
-          className={`mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-full border ${
-            darkMode
-              ? 'border-ember-500/30 bg-ember-500/10 text-ember-400'
-              : 'border-ember-500/40 bg-ember-500/10 text-ember-700'
-          } font-mono text-xs`}
+          className={`mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-full border ${darkMode
+            ? 'border-ember-500/30 bg-ember-500/10 text-ember-400'
+            : 'border-ember-500/40 bg-ember-500/10 text-ember-700'
+            } font-mono text-xs`}
         >
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
           Available for opportunities
@@ -64,15 +63,12 @@ export default function Hero({ darkMode }) {
             <span className={darkMode ? 'text-ink-100' : 'text-ink-900'}>Ash</span>
             <span className="text-gradient">win</span>
             <span className={darkMode ? 'text-ink-100' : 'text-ink-900'}> S</span>
-            <span className={`inline-block ml-2 ${darkMode ? 'text-ink-700' : 'text-ink-300'}`}>.</span>
           </motion.h1>
 
           {/* Role */}
           <motion.div variants={item} className="mt-6 mb-8">
             <p className={`font-body text-xl md:text-2xl font-light ${darkMode ? 'text-ink-300' : 'text-ink-600'}`}>
-              Full Stack Developer
-              <span className={`mx-3 ${darkMode ? 'text-ink-600' : 'text-ink-400'}`}>·</span>
-              <span className="text-gradient font-medium">CS Undergrad @ Panimalar</span>
+              Full Stack Developer | Software Engineer | Open Source Enthusiast
             </p>
           </motion.div>
 
@@ -81,24 +77,32 @@ export default function Hero({ darkMode }) {
             variants={item}
             className={`max-w-xl mx-auto text-base md:text-lg leading-relaxed mb-10 ${darkMode ? 'text-ink-400' : 'text-ink-600'}`}
           >
-            Computer Science student passionate about building scalable software, secure systems, and solving real-world problems with clean, purposeful code.
+            Engineering scalable software, secure systems, and AI-based applications. Passionate about clean architecture and solving real-world problems.
           </motion.p>
 
           {/* CTAs */}
           <motion.div variants={item} className="flex flex-wrap items-center justify-center gap-4 mb-10">
             <a
-              href="/Final_Resume.pdf"
+              href="/resume.pdf"
               download
-              className="btn-primary shadow-lg shadow-ember-500/20"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary"
             >
-              <FiDownload size={16} />
-              Download Résumé
+              <FiDownload size={18} />
+              Download Resume
             </a>
             <button
-              onClick={() => document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' })}
               className={`btn-ghost ${darkMode ? '' : 'border-ink-300 text-ink-700 hover:border-ember-500 hover:text-ember-600'}`}
             >
               View Projects
+            </button>
+            <button
+              onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
+              className={`btn-ghost ${darkMode ? '' : 'border-ink-300 text-ink-700 hover:border-ember-500 hover:text-ember-600'}`}
+            >
+              Contact Me
             </button>
           </motion.div>
 
@@ -113,25 +117,15 @@ export default function Hero({ darkMode }) {
                 aria-label={label}
                 whileHover={{ scale: 1.2, y: -2 }}
                 whileTap={{ scale: 0.9 }}
-                className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 ${
-                  darkMode
-                    ? 'text-ink-400 hover:text-ember-400 border border-ink-700 hover:border-ember-500/50 bg-ink-900/50'
-                    : 'text-ink-500 hover:text-ember-600 border border-ink-300 hover:border-ember-500/50 bg-white/60'
-                }`}
+                className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 ${darkMode
+                  ? 'text-ink-400 hover:text-ember-400 border border-ink-700 hover:border-ember-500/50 bg-ink-900/50'
+                  : 'text-ink-500 hover:text-ember-600 border border-ink-300 hover:border-ember-500/50 bg-white/60'
+                  }`}
               >
                 <Icon size={17} />
               </motion.a>
             ))}
           </motion.div>
-        </motion.div>
-
-        {/* Scroll indicator */}
-        <motion.div
-           animate={{ y: [0, 10, 0] }}
-           transition={{ repeat: Infinity, duration: 2 }}
-           className="absolute bottom-10"
-        >
-          <FiArrowDown size={20} className={darkMode ? 'text-ink-600' : 'text-ink-400'} />
         </motion.div>
       </div>
     </div>

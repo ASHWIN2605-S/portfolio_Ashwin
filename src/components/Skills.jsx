@@ -4,54 +4,55 @@ import { ContainerScroll } from './ui/container-scroll-animation'
 
 const skillCategories = [
   {
-    name: 'Frontend',
+    name: 'Languages',
     icon: '⬡',
     skills: [
-      { name: 'React.js', level: 82 },
-      { name: 'HTML & CSS', level: 90 },
+      { name: 'Java', level: 90 },
+      { name: 'Python', level: 85 },
       { name: 'JavaScript', level: 80 },
-      { name: 'Figma (UI Design)', level: 72 },
+    ],
+  },
+  {
+    name: 'Frontend',
+    icon: '⬢',
+    skills: [
+      { name: 'React.js', level: 82 },
+      { name: 'HTML5 & CSS3', level: 90 },
     ],
   },
   {
     name: 'Backend',
-    icon: '⬢',
+    icon: '◈',
     skills: [
-      { name: 'Node.js', level: 78 },
-      { name: 'Python', level: 84 },
-      { name: 'Java', level: 80 },
-      { name: 'MySQL', level: 82 },
+      { name: 'Node.js', level: 80 },
+      { name: 'Express.js', level: 78 },
+      { name: 'REST APIs', level: 85 },
     ],
   },
   {
-    name: 'Concepts',
-    icon: '◈',
+    name: 'Databases',
+    icon: '◇',
     skills: [
-      { name: 'OOP (Java / Python)', level: 85 },
-      { name: 'DBMS', level: 80 },
-      { name: 'Data Structures', level: 72 },
-      { name: 'REST APIs', level: 76 },
+      { name: 'MongoDB', level: 75 },
+      { name: 'MySQL', level: 85 },
     ],
   },
   {
     name: 'Tools',
-    icon: '◇',
+    icon: '✦',
     skills: [
-      { name: 'GitHub / Git', level: 86 },
+      { name: 'Git & GitHub', level: 88 },
       { name: 'VS Code', level: 92 },
-      { name: 'SQL*Plus', level: 75 },
-      { name: 'Figma', level: 70 },
+      { name: 'Postman', level: 80 },
     ],
   },
   {
-    name: 'Soft Skills',
-    icon: '✦',
+    name: 'Core CS Concepts',
+    icon: '◎',
     skills: [
-      { name: 'Communication', level: 90 },
-      { name: 'Teamwork', level: 88 },
-      { name: 'Problem Solving', level: 95 },
-      { name: 'Time Management', level: 85 },
-      { name: 'Adaptability', level: 92 },
+      { name: 'OOP', level: 85 },
+      { name: 'DBMS', level: 88 },
+      { name: 'DSA', level: 75 },
     ],
   },
 ]
@@ -109,7 +110,7 @@ export default function Skills({ darkMode }) {
         titleComponent={
           <div className="mb-10 text-center">
             <p className={`font-mono text-xs mb-3 ${darkMode ? 'text-ember-500' : 'text-ember-600'}`}>
-              02 — Skills
+              03 — Skills
             </p>
             <h2 className={`section-heading ${darkMode ? 'text-ink-100' : 'text-ink-900'}`}>
               Tools of the <span className="text-gradient">trade.</span>
@@ -117,7 +118,7 @@ export default function Skills({ darkMode }) {
           </div>
         }
       >
-        <div className="grid sm:grid-cols-2 gap-6 p-8 md:p-12">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 p-4 sm:p-8 md:p-12">
           {skillCategories.map((cat, i) => (
             <CategoryCard key={cat.name} category={cat} darkMode={darkMode} cardDelay={i * 0.1} />
           ))}

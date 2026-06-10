@@ -18,7 +18,7 @@ export default function CurrentlyBuilding({ darkMode }) {
         }
       >
         <div
-          className={`relative overflow-hidden rounded-3xl border p-8 md:p-12 ${
+          className={`relative overflow-hidden rounded-3xl border p-6 sm:p-8 md:p-12 ${
             darkMode
               ? 'bg-gradient-to-br from-ink-900 to-ink-950 border-ink-800'
               : 'bg-gradient-to-br from-white to-ink-50 border-ink-200'

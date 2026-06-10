@@ -28,7 +28,7 @@ export default function Projects({ darkMode }) {
           </div>
         }
       >
-        <div className="p-8 md:p-12">
+        <div className="p-4 sm:p-8 md:p-12">
           {/* Filter buttons */}
           <div className="flex flex-wrap justify-center gap-2 mb-12">
             {filters.map((filter) => (

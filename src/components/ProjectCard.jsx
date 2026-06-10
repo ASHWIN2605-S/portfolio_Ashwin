@@ -18,6 +18,12 @@ export default function ProjectCard({ project, darkMode, index }) {
       <div className={`h-1.5 w-full bg-gradient-to-r ${project.color} opacity-80 group-hover:opacity-100 transition-opacity`} />
       <div className={`absolute inset-0 bg-gradient-to-br ${project.color} opacity-0 group-hover:opacity-30 transition-opacity duration-500 pointer-events-none`} />
 
+      {/* Image Placeholder */}
+      <div className={`w-full h-40 relative flex items-center justify-center overflow-hidden border-b ${darkMode ? 'bg-ink-950/50 border-ink-800' : 'bg-ink-100/50 border-ink-200'}`}>
+        <div className={`absolute inset-0 bg-gradient-to-br ${project.color} opacity-20`} />
+        <FiExternalLink size={32} className={`${darkMode ? 'text-ink-700' : 'text-ink-300'} opacity-50`} />
+      </div>
+
       <div className="p-6 flex flex-col flex-1 relative">
         <div className="flex items-start justify-between mb-3 gap-2">
           <div className="flex-1">

@@ -26,8 +26,21 @@ export default function Footer({ darkMode }) {
             © {new Date().getFullYear()} Ashwin S. Built with React + Tailwind.
           </p>
 
+          {/* Quick Links */}
+          <div className="flex gap-4 sm:gap-8 mt-4 sm:mt-0">
+            {['About', 'Experience', 'Projects'].map((item) => (
+              <button
+                key={item}
+                onClick={() => document.querySelector(`#${item.toLowerCase()}`)?.scrollIntoView({ behavior: 'smooth' })}
+                className={`font-mono text-xs transition-colors ${darkMode ? 'text-ink-400 hover:text-ember-400' : 'text-ink-600 hover:text-ember-600'}`}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+
           {/* Socials + scroll up */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 mt-4 sm:mt-0">
             {socials.map(({ icon: Icon, href, label }) => (
               <motion.a
                 key={label}

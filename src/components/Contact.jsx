@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { motion } from 'framer-motion'
 import { FiMail, FiLinkedin, FiGithub, FiPhone } from 'react-icons/fi'
+import { SiLeetcode } from 'react-icons/si'
 import { ContainerScroll } from './ui/container-scroll-animation'
 
 export default function Contact({ darkMode }) {
@@ -10,7 +11,7 @@ export default function Contact({ darkMode }) {
         titleComponent={
           <div className="mb-10 text-center">
             <p className={`font-mono text-xs mb-3 ${darkMode ? 'text-ember-500' : 'text-ember-600'}`}>
-              05 — Contact
+              06 — Contact
             </p>
             <h2 className={`section-heading mb-4 ${darkMode ? 'text-ink-100' : 'text-ink-900'}`}>
               Let's <span className="text-gradient">connect.</span>
@@ -21,10 +22,10 @@ export default function Contact({ darkMode }) {
           </div>
         }
       >
-        <div className="max-w-2xl mx-auto p-8 md:p-12">
+        <div className="max-w-2xl mx-auto p-4 sm:p-8 md:p-12">
           {/* Direct contact info */}
           <div className="flex flex-col gap-6">
-            <div className={`p-8 rounded-2xl border flex-1 text-center ${
+            <div className={`p-6 sm:p-8 rounded-2xl border flex-1 text-center ${
               darkMode ? 'bg-ink-900/60 border-ink-800' : 'bg-white/80 border-ink-200'
             }`}>
               <h3 className={`font-display text-2xl font-bold mb-3 ${darkMode ? 'text-ink-100' : 'text-ink-900'}`}>
@@ -42,7 +43,7 @@ export default function Contact({ darkMode }) {
               </a>
             </div>
 
-            <div className={`p-8 rounded-2xl border ${
+            <div className={`p-6 sm:p-8 rounded-2xl border ${
               darkMode ? 'bg-ink-900/60 border-ink-800' : 'bg-white/80 border-ink-200'
             }`}>
               <h3 className={`font-display text-xl font-bold mb-6 text-center ${darkMode ? 'text-ink-100' : 'text-ink-900'}`}>
@@ -52,7 +53,7 @@ export default function Contact({ darkMode }) {
                 {[
                   { icon: FiGithub, label: 'GitHub', handle: '@ASHWIN2605-S', href: 'https://github.com/ASHWIN2605-S' },
                   { icon: FiLinkedin, label: 'LinkedIn', handle: 's-ashwin-2605s', href: 'https://www.linkedin.com/in/s-ashwin-2605s' },
-                  { icon: FiPhone, label: 'Phone', handle: '+91 7845522605', href: 'tel:+917845522605' },
+                  { icon: SiLeetcode, label: 'LeetCode', handle: 'ashwin26s05', href: 'https://leetcode.com/u/ashwin26s05/' },
                 ].map(({ icon: Icon, label, handle, href }) => (
                   <a
                     key={label}

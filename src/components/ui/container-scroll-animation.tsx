@@ -87,7 +87,7 @@ export const Card = ({
       }}
       className="max-w-[95vw] -mt-12 mx-auto w-full border-4 border-[#6C6C6C]/50 p-2 md:p-6 bg-transparent rounded-[30px] shadow-2xl"
     >
-      <div className="h-full w-full overflow-visible rounded-2xl">
+      <div className="h-full w-full overflow-hidden rounded-2xl">
         {children}
       </div>
     </motion.div>

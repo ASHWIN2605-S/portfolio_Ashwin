@@ -5,47 +5,26 @@ import { FiCode, FiServer, FiDatabase, FiLock } from 'react-icons/fi'
 import { ContainerScroll } from './ui/container-scroll-animation'
 
 const interests = [
-  { icon: FiCode, label: 'Web Development', desc: 'React, Node.js & modern full-stack architectures' },
-  { icon: FiServer, label: 'Backend Systems', desc: 'Scalable APIs, REST services & server-side logic' },
-  { icon: FiDatabase, label: 'Database Design', desc: 'MySQL, DBMS concepts & data modelling' },
-  { icon: FiLock, label: 'Secure Systems', desc: 'P2P encryption, serverless & privacy-first design' },
+  { icon: FiCode, label: 'Clean Architecture', desc: 'Building scalable, maintainable full-stack software' },
+  { icon: FiServer, label: 'AI Applications', desc: 'Integrating machine learning into real-world tools' },
+  { icon: FiDatabase, label: 'Problem Solving', desc: 'Optimizing algorithms & writing efficient code' },
+  { icon: FiLock, label: 'Secure Systems', desc: 'Implementing privacy-first design and safe architectures' },
 ]
 
 const timeline = [
   {
     year: '2023–2027',
-    title: 'B.E. Computer Science',
+    title: 'B.E. Computer Science Engineering',
     place: 'Panimalar Engineering College',
     detail: 'CGPA: 7.97',
     type: 'edu',
   },
   {
     year: 'May 2023',
-    title: '12th Standard',
+    title: 'Higher Secondary Education',
     place: 'Sivanthi Mat. Hr. Sec. School',
     detail: '64.1%',
     type: 'edu',
-  },
-  {
-    year: 'May–Jun 2025',
-    title: 'Full Stack Developer Intern',
-    place: 'Novi Tech',
-    detail: '1 month internship',
-    type: 'work',
-  },
-  {
-    year: 'Jun 2025',
-    title: 'Web Development Intern',
-    place: 'Code Bind Technogo',
-    detail: '2.5 weeks',
-    type: 'work',
-  },
-  {
-    year: 'Jun–Jul 2024',
-    title: 'Python Trainee',
-    place: 'Dream Code',
-    detail: '3 weeks training',
-    type: 'work',
   },
 ]
 
@@ -90,23 +69,23 @@ export default function About({ darkMode }) {
           </div>
         }
       >
-        <div className={`p-8 md:p-12 rounded-2xl ${darkMode ? 'bg-ink-950/40' : 'bg-white/40'}`}>
-          <div className="grid lg:grid-cols-2 gap-16 items-start mb-20">
+        <div className={`p-4 sm:p-8 md:p-12 rounded-2xl ${darkMode ? 'bg-ink-950/40' : 'bg-white/40'}`}>
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start mb-20">
             <div>
               <div className="space-y-4">
                 <p className={`text-base leading-relaxed ${darkMode ? 'text-ink-400' : 'text-ink-600'}`}>
-                  I'm <span className={`font-semibold ${darkMode ? 'text-ink-200' : 'text-ink-800'}`}>Ashwin S</span>, a Computer Science Engineering student at Panimalar Engineering College (2023–2027), passionate about building reliable and scalable software from the ground up.
+                  I'm <span className={`font-semibold ${darkMode ? 'text-ink-200' : 'text-ink-800'}`}>Ashwin S</span>, a Computer Science Engineering student passionate about engineering scalable software, secure systems, and AI-based applications. I thrive on translating complex problems into clean, robust architecture.
                 </p>
                 <p className={`text-base leading-relaxed ${darkMode ? 'text-ink-400' : 'text-ink-600'}`}>
-                  My stack spans <span className={`font-medium ${darkMode ? 'text-ink-200' : 'text-ink-800'}`}>Java, Python, React, Node.js</span> and MySQL. I've completed three internships as a Full Stack Developer, Web Developer, and Python Trainee — gaining practical exposure across the full software lifecycle.
+                  My technical foundation spans <span className={`font-medium ${darkMode ? 'text-ink-200' : 'text-ink-800'}`}>Java, Python, React, Node.js</span>, and modern database systems. With multiple internships across Full Stack Development and Software Engineering, I've gained practical exposure across the entire software development lifecycle.
                 </p>
                 <p className={`text-base leading-relaxed ${darkMode ? 'text-ink-400' : 'text-ink-600'}`}>
-                  Actively seeking a software development internship where I can contribute to real-world projects, deepen my engineering skills, and grow within a strong team.
+                  I am driven by real-world problem solving and continuous learning, aiming to build premium, performant applications that leave a lasting impact.
                 </p>
               </div>
 
-              <div className="flex gap-8 mt-8">
-                {[['7.97', 'CGPA'], ['3', 'Internships'], ['2+', 'Years coding']].map(([num, label]) => (
+              <div className="flex flex-wrap gap-4 sm:gap-8 mt-8">
+                {[['7.97', 'CGPA'], ['4', 'Internships'], ['2+', 'Years coding']].map(([num, label]) => (
                   <div key={label}>
                     <p className="font-display text-3xl font-bold text-gradient">{num}</p>
                     <p className={`font-mono text-xs mt-0.5 ${darkMode ? 'text-ink-500' : 'text-ink-500'}`}>{label}</p>
@@ -115,7 +94,7 @@ export default function About({ darkMode }) {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {interests.map((item, i) => (
                 <InterestCard key={item.label} {...item} darkMode={darkMode} i={i} />
               ))}
@@ -124,7 +103,7 @@ export default function About({ darkMode }) {
 
           <div>
             <h3 className={`font-display text-2xl font-bold mb-8 ${darkMode ? 'text-ink-200' : 'text-ink-800'}`}>
-              Education &amp; Experience
+              Education
             </h3>
             <div className={`relative pl-6 border-l-2 border-dashed space-y-5 ${darkMode ? 'border-ink-700' : 'border-ink-300'}`}>
               {timeline.map((item, i) => (
